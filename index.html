@@ -221,7 +221,7 @@
         </div>
       </div>
     </section>
-
+    
     <!-- ========================================================= -->
     <!-- 3. ИЗБРАННЫЕ ПРОЕКТЫ (PORTFOLIO)                          -->
     <!-- ========================================================= -->
@@ -242,75 +242,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-          <!-- ПРОЕКТ 1: Трекер лабораторных и дедлайнов -->
-          <article class="bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex flex-col hover:border-brand/60 transition-colors">
-            <!-- Мини-превью интерфейса -->
-            <div class="bg-white border-b border-surface-border p-4 aspect-[16/10] flex flex-col justify-between select-none">
-              <div class="flex items-center justify-between pb-2 border-b border-surface-border">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-sm bg-brand"></span>
-                  <span class="font-mono text-[10px] font-semibold text-ink">LabTracker</span>
-                </div>
-                <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-brand-soft text-brand-softText">78% сдано</span>
-              </div>
-
-              <div class="grid grid-cols-12 gap-2.5 my-2 flex-1 items-center">
-                <div class="col-span-7 space-y-1.5">
-                  <div class="flex items-center gap-1.5 bg-surface-muted border border-surface-border rounded px-2 py-1">
-                    <span class="w-2.5 h-2.5 rounded-sm bg-brand flex items-center justify-center text-[7px] text-white">✓</span>
-                    <span class="text-[9px] text-ink truncate">Лаба №5 • Веб</span>
-                  </div>
-                  <div class="flex items-center gap-1.5 bg-surface-muted border border-surface-border rounded px-2 py-1">
-                    <span class="w-2.5 h-2.5 rounded-sm border border-brand bg-white"></span>
-                    <span class="text-[9px] text-ink truncate">Лаба №7 • Портфолио</span>
-                  </div>
-                  <div class="pt-0.5">
-          <!-- Правая колонка: Чистая рамка для фотографии (photo.jpg) -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-[340px] aspect-[4/5] bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex items-center justify-center">
-              <img
-                src="photo.jpg"
-                alt="Олеся Стасенко"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
-              />
-              <!-- Заглушка, если photo.jpg ещё не загружен рядом с index.html -->
-              <div class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-surface-muted text-ink-muted">
-                <svg class="w-8 h-8 mb-2 text-brand/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                  <polyline points="21 15 16 10 5 21"></polyline>
-                </svg>
-                <span class="font-mono text-xs text-ink-muted">photo.jpg</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- 3. ИЗБРАННЫЕ ПРОЕКТЫ (PORTFOLIO)                          -->
-    <!-- ========================================================= -->
-    <section id="projects" class="py-16 sm:py-20 bg-white border-b border-surface-border">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="font-mono text-xs font-medium text-brand-hover uppercase tracking-wider block mb-2">01 / Портфолио</span>
-            <h2 class="font-mono font-semibold text-2xl sm:text-[28px] text-ink leading-tight">
-              Избранные проекты
-            </h2>
-          </div>
-          <p class="text-sm text-ink-muted max-w-md">
-            Учебные и личные веб-приложения, в которых я отвечала за структуру, интерфейсную логику и реализацию в коде.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-          <!-- ПРОЕКТ 1: Трекер лабораторных и дедлайнов -->
+          <!-- ПРОЕКТ 1: Трекер студенческих работ и дедлайнов -->
           <article
             data-project="tracker"
             class="project-card bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex flex-col hover:border-brand/60 transition-colors cursor-pointer"
@@ -319,7 +251,7 @@
             <div class="relative bg-white border-b border-surface-border aspect-[16/10] overflow-hidden flex items-center justify-center">
               <img
                 src="case1.png"
-                alt="Трекер лабораторных и дедлайнов"
+                alt="Трекер студенческих работ и дедлайнов"
                 class="w-full h-full object-cover"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
               />
@@ -331,10 +263,10 @@
             <!-- Описание -->
             <div class="p-5 flex-1 flex flex-col">
               <h3 class="font-mono font-semibold text-lg text-ink leading-snug mb-2">
-                Трекер лабораторных и дедлайнов
+                Трекер студенческих работ и дедлайнов
               </h3>
               <p class="text-sm text-ink-muted leading-relaxed mb-4">
-                Веб-приложение для учёта учебных задач, раздельных статусов выполнения и сдачи, прогресса по предметам и расписания.
+                Веб-приложение для учёта учебных задач, статусов выполнения и сдачи, прогресса по предметам и расписания.
               </p>
 
               <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
@@ -608,42 +540,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Блок 2: Soft Skills -->
-          <div class="lg:col-span-5 bg-surface-muted border border-surface-border rounded-ui p-6 sm:p-7 flex flex-col">
-            <div class="flex items-center justify-between pb-3.5 mb-6 border-b border-surface-border">
-              <h3 class="font-mono font-semibold text-lg text-ink">Soft Skills</h3>
-              <span class="font-mono text-xs text-brand-hover">Подход к работе</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 flex-1">
-              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
-                <span>Системное мышление</span>
-              </div>
-              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
-                <span>Внимание к деталям</span>
-              </div>
-              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
-                <span>Структурирование задач</span>
-              </div>
-              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
-                <span>Командная работа</span>
-              </div>
-              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
-                <span>Самоорганизация</span>
-              </div>
-              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
-                <span>Быстрое освоение новых технологий</span>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -716,7 +612,7 @@
             <!-- Ссылки Telegram и GitHub -->
             <div class="flex flex-wrap gap-2.5">
               <a
-                href="https://t.me"
+                href="https://t.me/lestsy"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-medium text-ink bg-white border border-surface-borderStrong rounded-ui hover:border-brand hover:text-brand-hover hover:bg-[#F0F9FF] transition-colors"
@@ -725,7 +621,7 @@
                 <span>→</span>
               </a>
               <a
-                href="https://github.com"
+                href="https://github.com/Lestsy"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-medium text-ink bg-white border border-surface-borderStrong rounded-ui hover:border-brand hover:text-brand-hover hover:bg-[#F0F9FF] transition-colors"

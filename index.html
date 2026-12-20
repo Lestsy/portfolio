@@ -83,6 +83,23 @@
     .arrow-shift {
       transition: transform 0.15s ease;
     }
+    .hero-photo {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+      background-color: #F8FAFC;
+      overflow: hidden;
+      justify-self: end;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
   </style>
 </head>
 <body class="bg-white text-ink font-sans antialiased selection:bg-brand-soft selection:text-brand-softText">
@@ -170,48 +187,10 @@
           </div>
 
           <!-- Правая колонка: Чистая интерактивная рамка для фото (без подписей и шапок) -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div
-              id="photo-dropzone"
-              role="button"
-              tabindex="0"
-              aria-label="Нажмите, чтобы загрузить фото"
-              class="relative w-full max-w-[340px] aspect-[4/5] bg-surface-muted border border-surface-border rounded-ui flex flex-col items-center justify-center cursor-pointer group overflow-hidden hover:border-brand/70 transition-colors"
-            >
-
-              <!-- Загруженное изображение -->
-              <img
-                id="photo-preview"
-                src="photo.jpg"
-                alt="Олеся Стасенко"
-                class="hidden w-full h-full object-cover"
-              />
-
-              <!-- Минималистичный плейсхолдер -->
-              <div id="photo-placeholder" class="p-6 text-center flex flex-col items-center">
-                <div class="w-12 h-12 rounded-ui bg-brand-soft text-brand-softText flex items-center justify-center mb-3 group-hover:bg-brand group-hover:text-white transition-colors">
-                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                    <circle cx="12" cy="13" r="4"></circle>
-                  </svg>
-                </div>
-                <span class="text-sm font-medium text-ink-muted group-hover:text-ink transition-colors">
-                  Нажмите, чтобы загрузить фото
-                </span>
-              </div>
-
-              <!-- Едва заметная кнопка замены при наведении -->
-              <div
-                id="photo-replace-overlay"
-                class="hidden absolute inset-0 bg-ink/35 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-              >
-                <span class="px-3.5 py-2 bg-white/95 text-ink text-xs font-medium rounded-ui border border-surface-border">
-                  Заменить фото
-                </span>
-              </div>
-            </div>
+          <div class="hero-photo">
+            <img src="./photo.jpg" alt="Олеся Стасенко" />
           </div>
-
+    
         </div>
       </div>
     </section>

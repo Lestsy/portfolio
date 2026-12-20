@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Олеся Стасенко — Frontend-разработчик / UI-инженер</title>
+
+  <!-- Google Fonts: JetBrains Mono (500, 600) и Inter (400, 500, 600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Consolas', 'monospace'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#0EA5E9',
+              hover: '#0284C7',
+              soft: '#E0F2FE',
+              softText: '#0284C7',
+            },
+            surface: {
+              DEFAULT: '#FFFFFF',
+              muted: '#F8FAFC',
+              border: '#E2E8F0',
+              borderStrong: '#CBD5E1',
+            },
+            ink: {
+              DEFAULT: '#0F172A',
+              muted: '#475569',
+              placeholder: '#94A3B8',
+            },
+          },
+          borderRadius: {
+            ui: '6px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Инженерная фоновая сетка для Hero-секции */
+    .tech-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Состояние фокуса и ошибки полей ввода строго по UI-Kit */
+    .ui-input {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ui-input:focus {
+      outline: none;
+      border-color: #0EA5E9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+    }
+    .ui-input.is-error {
+      border-color: #EF4444;
+    }
+    .ui-input.is-error:focus {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+    }
+
+    /* Плавный сдвиг стрелки у ссылок */
+    .ghost-link:hover .arrow-shift {
+      transform: translateX(3px);
+    }
+    .arrow-shift {
+      transition: transform 0.15s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans antialiased selection:bg-brand-soft selection:text-brand-softText">
+
+  <!-- ========================================================= -->
+  <!-- 1. HEADER (ЛИПКАЯ ШАПКА)                                  -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-surface-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <a href="#top" class="font-mono font-semibold text-base text-ink tracking-tight flex items-center gap-2 hover:text-brand-hover transition-colors">
+        <span class="w-2 h-2 rounded-full bg-brand inline-block"></span>
+        <span>Олеся Стасенко</span>
+      </a>
+
+      <!-- Навигация по центру -->
+      <nav aria-label="Основная навигация" class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-muted">
+        <a href="#projects" class="hover:text-ink transition-colors">Проекты</a>
+        <a href="#about" class="hover:text-ink transition-colors">Обо мне</a>
+        <a href="#skills" class="hover:text-ink transition-colors">Навыки</a>
+        <a href="#contacts" class="hover:text-ink transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Компактная кнопка-ссылка справа -->
+      <a
+        href="https://github.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center px-4 py-2 text-sm font-mono font-medium text-ink bg-white border border-surface-borderStrong rounded-ui hover:border-brand hover:text-brand-hover hover:bg-[#F0F9FF] transition-colors"
+      >
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ========================================================= -->
+    <!-- 2. HERO-СЕКЦИЯ (ABOVE THE FOLD)                           -->
+    <!-- ========================================================= -->
+    <section class="relative border-b border-surface-border tech-grid-bg">
+      <div class="absolute inset-0 bg-gradient-to-b from-white/40 via-white/75 to-white pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Левая колонка: Текст и кнопки -->
+          <div class="lg:col-span-7 flex flex-col items-start">
+            <!-- Бейдж статуса -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-ui bg-brand-soft text-brand-softText text-xs font-mono font-medium mb-6 border border-[#BAE6FD]">
+              <span class="w-2 h-2 rounded-full bg-brand"></span>
+              <span>Открыта к стажировкам и проектам</span>
+            </div>
+
+            <!-- H1 -->
+            <h1 class="font-mono font-semibold text-3xl sm:text-5xl text-ink tracking-[-0.02em] leading-[1.15] mb-3">
+              Олеся Стасенко
+            </h1>
+
+            <!-- Роль -->
+            <p class="font-mono font-medium text-base sm:text-lg text-brand-hover mb-5">
+              Frontend-разработчик / UI-инженер
+            </p>
+
+            <!-- УТП-слоган -->
+            <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mb-8">
+              Превращаю идеи и сложные сценарии в лёгкие, понятные и аккуратные веб-интерфейсы.
+            </p>
+
+            <!-- Кнопки CTA -->
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a
+                href="#projects"
+                class="inline-flex items-center justify-center px-6 py-3 text-[15px] font-medium text-white bg-brand rounded-ui hover:bg-brand-hover transition-colors"
+              >
+                Смотреть проекты
+              </a>
+              <a
+                href="#contacts"
+                class="inline-flex items-center justify-center px-6 py-3 text-[15px] font-medium text-ink bg-white border border-surface-borderStrong rounded-ui hover:border-brand hover:text-brand-hover hover:bg-[#F0F9FF] transition-colors"
+              >
+                Связаться
+              </a>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Чистая интерактивная рамка для фото (без подписей и шапок) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div
+              id="photo-dropzone"
+              role="button"
+              tabindex="0"
+              aria-label="Нажмите, чтобы загрузить фото"
+              class="relative w-full max-w-[340px] aspect-[4/5] bg-surface-muted border border-surface-border rounded-ui flex flex-col items-center justify-center cursor-pointer group overflow-hidden hover:border-brand/70 transition-colors"
+            >
+              <input
+                id="photo-input"
+                type="file"
+                accept="image/*"
+                class="hidden"
+              />
+
+              <!-- Загруженное изображение -->
+              <img
+                id="photo-preview"
+                src=""
+                alt="Олеся Стасенко"
+                class="hidden w-full h-full object-cover"
+              />
+
+              <!-- Минималистичный плейсхолдер -->
+              <div id="photo-placeholder" class="p-6 text-center flex flex-col items-center">
+                <div class="w-12 h-12 rounded-ui bg-brand-soft text-brand-softText flex items-center justify-center mb-3 group-hover:bg-brand group-hover:text-white transition-colors">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                </div>
+                <span class="text-sm font-medium text-ink-muted group-hover:text-ink transition-colors">
+                  Нажмите, чтобы загрузить фото
+                </span>
+              </div>
+
+              <!-- Едва заметная кнопка замены при наведении -->
+              <div
+                id="photo-replace-overlay"
+                class="hidden absolute inset-0 bg-ink/35 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <span class="px-3.5 py-2 bg-white/95 text-ink text-xs font-medium rounded-ui border border-surface-border">
+                  Заменить фото
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. ИЗБРАННЫЕ ПРОЕКТЫ (PORTFOLIO)                          -->
+    <!-- ========================================================= -->
+    <section id="projects" class="py-16 sm:py-20 bg-white border-b border-surface-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs font-medium text-brand-hover uppercase tracking-wider block mb-2">01 / Портфолио</span>
+            <h2 class="font-mono font-semibold text-2xl sm:text-[28px] text-ink leading-tight">
+              Избранные проекты
+            </h2>
+          </div>
+          <p class="text-sm text-ink-muted max-w-md">
+            Учебные и личные веб-приложения, в которых я отвечала за структуру, интерфейсную логику и реализацию в коде.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- ПРОЕКТ 1: Трекер лабораторных и дедлайнов -->
+          <article class="bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex flex-col hover:border-brand/60 transition-colors">
+            <!-- Мини-превью интерфейса -->
+            <div class="bg-white border-b border-surface-border p-4 aspect-[16/10] flex flex-col justify-between select-none">
+              <div class="flex items-center justify-between pb-2 border-b border-surface-border">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-sm bg-brand"></span>
+                  <span class="font-mono text-[10px] font-semibold text-ink">LabTracker</span>
+                </div>
+                <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-brand-soft text-brand-softText">78% сдано</span>
+              </div>
+
+              <div class="grid grid-cols-12 gap-2.5 my-2 flex-1 items-center">
+                <div class="col-span-7 space-y-1.5">
+                  <div class="flex items-center gap-1.5 bg-surface-muted border border-surface-border rounded px-2 py-1">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-brand flex items-center justify-center text-[7px] text-white">✓</span>
+                    <span class="text-[9px] text-ink truncate">Лаба №5 • Веб</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-surface-muted border border-surface-border rounded px-2 py-1">
+                    <span class="w-2.5 h-2.5 rounded-sm border border-brand bg-white"></span>
+                    <span class="text-[9px] text-ink truncate">Лаба №7 • Портфолио</span>
+                  </div>
+                  <div class="pt-0.5">
+          <!-- Правая колонка: Чистая рамка для фотографии (photo.jpg) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[340px] aspect-[4/5] bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex items-center justify-center">
+              <img
+                src="photo.jpg"
+                alt="Олеся Стасенко"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+              />
+              <!-- Заглушка, если photo.jpg ещё не загружен рядом с index.html -->
+              <div class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-surface-muted text-ink-muted">
+                <svg class="w-8 h-8 mb-2 text-brand/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span class="font-mono text-xs text-ink-muted">photo.jpg</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. ИЗБРАННЫЕ ПРОЕКТЫ (PORTFOLIO)                          -->
+    <!-- ========================================================= -->
+    <section id="projects" class="py-16 sm:py-20 bg-white border-b border-surface-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs font-medium text-brand-hover uppercase tracking-wider block mb-2">01 / Портфолио</span>
+            <h2 class="font-mono font-semibold text-2xl sm:text-[28px] text-ink leading-tight">
+              Избранные проекты
+            </h2>
+          </div>
+          <p class="text-sm text-ink-muted max-w-md">
+            Учебные и личные веб-приложения, в которых я отвечала за структуру, интерфейсную логику и реализацию в коде.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- ПРОЕКТ 1: Трекер лабораторных и дедлайнов -->
+          <article
+            data-project="tracker"
+            class="project-card bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex flex-col hover:border-brand/60 transition-colors cursor-pointer"
+          >
+            <!-- Превью проекта 16:10 (case1.png) -->
+            <div class="relative bg-white border-b border-surface-border aspect-[16/10] overflow-hidden flex items-center justify-center">
+              <img
+                src="case1.png"
+                alt="Трекер лабораторных и дедлайнов"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+              />
+              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-surface-muted text-ink-muted">
+                <span class="font-mono text-xs px-2.5 py-1 bg-white border border-surface-border rounded-ui">case1.png</span>
+              </div>
+            </div>
+
+            <!-- Описание -->
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-mono font-semibold text-lg text-ink leading-snug mb-2">
+                Трекер лабораторных и дедлайнов
+              </h3>
+              <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                Веб-приложение для учёта учебных задач, раздельных статусов выполнения и сдачи, прогресса по предметам и расписания.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">HTML5</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">CSS3</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">JavaScript</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">LocalStorage</span>
+              </div>
+
+              <div class="pt-3 border-t border-surface-border">
+                <button
+                  type="button"
+                  data-project="tracker"
+                  class="open-modal-btn ghost-link inline-flex items-center gap-1 text-sm font-medium text-brand-hover hover:underline underline-offset-4 cursor-pointer"
+                >
+                  <span>Подробнее</span>
+                  <span class="arrow-shift">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ПРОЕКТ 2: Веб-сервис для сообщества вязальщиц -->
+          <article
+            data-project="knitting"
+            class="project-card bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex flex-col hover:border-brand/60 transition-colors cursor-pointer"
+          >
+            <!-- Превью проекта 16:10 (case2.png) -->
+            <div class="relative bg-white border-b border-surface-border aspect-[16/10] overflow-hidden flex items-center justify-center">
+              <img
+                src="case2.png"
+                alt="Веб-сервис для сообщества вязальщиц"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+              />
+              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-surface-muted text-ink-muted">
+                <span class="font-mono text-xs px-2.5 py-1 bg-white border border-surface-border rounded-ui">case2.png</span>
+              </div>
+            </div>
+
+            <!-- Описание -->
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-mono font-semibold text-lg text-ink leading-snug mb-2">
+                Веб-сервис для сообщества вязальщиц
+              </h3>
+              <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                Интерфейсный прототип платформы для хранения схем вязания, обмена проектами и удобной навигации по категориям.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">HTML5</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">CSS3</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">UI/UX</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">UML</span>
+              </div>
+
+              <div class="pt-3 border-t border-surface-border">
+                <button
+                  type="button"
+                  data-project="knitting"
+                  class="open-modal-btn ghost-link inline-flex items-center gap-1 text-sm font-medium text-brand-hover hover:underline underline-offset-4 cursor-pointer"
+                >
+                  <span>Подробнее</span>
+                  <span class="arrow-shift">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ПРОЕКТ 3: Интерактивный 3D-веб-тур -->
+          <article
+            data-project="tour3d"
+            class="project-card bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex flex-col hover:border-brand/60 transition-colors cursor-pointer"
+          >
+            <!-- Превью проекта 16:10 (case3.png) -->
+            <div class="relative bg-white border-b border-surface-border aspect-[16/10] overflow-hidden flex items-center justify-center">
+              <img
+                src="case3.png"
+                alt="Интерактивный 3D-веб-тур"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+              />
+              <div class="hidden absolute inset-0 flex-col items-center justify-center bg-surface-muted text-ink-muted">
+                <span class="font-mono text-xs px-2.5 py-1 bg-white border border-surface-border rounded-ui">case3.png</span>
+              </div>
+            </div>
+
+            <!-- Описание -->
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-mono font-semibold text-lg text-ink leading-snug mb-2">
+                Интерактивный 3D-веб-тур
+              </h3>
+              <p class="text-sm text-ink-muted leading-relaxed mb-4">
+                Браузерный просмотрщик 3D-пространства с адаптивным управлением для десктопа и мобильных устройств.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">Three.js</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">JavaScript</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">NippleJS</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">GitHub Pages</span>
+              </div>
+
+              <div class="pt-3 border-t border-surface-border">
+                <button
+                  type="button"
+                  data-project="tour3d"
+                  class="open-modal-btn ghost-link inline-flex items-center gap-1 text-sm font-medium text-brand-hover hover:underline underline-offset-4 cursor-pointer"
+                >
+                  <span>Подробнее</span>
+                  <span class="arrow-shift">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. О СЕБЕ (ABOUT — BENTO-СЕТКА)                           -->
+    <!-- ========================================================= -->
+    <section id="about" class="py-16 sm:py-20 bg-surface-muted border-b border-surface-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="mb-10">
+          <span class="font-mono text-xs font-medium text-brand-hover uppercase tracking-wider block mb-2">02 / О себе</span>
+          <h2 class="font-mono font-semibold text-2xl sm:text-[28px] text-ink leading-tight">
+            Образование и подход к работе
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Главная широкая карточка -->
+          <div class="lg:col-span-6 bg-white border border-surface-border rounded-ui p-6 sm:p-8 flex flex-col justify-between">
+            <div class="space-y-4 text-base text-ink-muted leading-relaxed">
+              <p>
+                Я студентка 4 курса СПбГУТ (факультет ИТПИ, направление «Дизайн графических и пользовательских интерфейсов информационных систем»). Работаю на стыке фронтенд-разработки и UX/UI-дизайна: умею не только сверстать макет, но и продумать логику интерфейса.
+              </p>
+              <p>
+                Быстро осваиваю новые инструменты, люблю порядок в структуре и коде, и стремлюсь применять свои знания в реальных продуктовых задачах, развиваясь в сильной команде.
+              </p>
+            </div>
+          </div>
+
+          <!-- Компактные карточки фактов (сетка 2x2) -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Образование -->
+            <div class="bg-white border border-surface-border rounded-ui p-5 flex flex-col justify-between">
+              <span class="font-mono text-xs text-brand-hover mb-2 block">Образование</span>
+              <div>
+                <p class="font-medium text-sm text-ink mb-1">СПбГУТ, 4 курс (выпуск 2027)</p>
+                <p class="text-xs text-ink-muted leading-relaxed">Дизайн графических и пользовательских интерфейсов ИС</p>
+              </div>
+            </div>
+
+            <!-- Локация -->
+            <div class="bg-white border border-surface-border rounded-ui p-5 flex flex-col justify-between">
+              <span class="font-mono text-xs text-brand-hover mb-2 block">Локация</span>
+              <div>
+                <p class="font-medium text-sm text-ink mb-1">Санкт-Петербург</p>
+                <p class="text-xs text-ink-muted leading-relaxed">м. Парнас</p>
+              </div>
+            </div>
+
+            <!-- Формат работы -->
+            <div class="bg-white border border-surface-border rounded-ui p-5 flex flex-col justify-between">
+              <span class="font-mono text-xs text-brand-hover mb-2 block">Формат работы</span>
+              <div>
+                <p class="font-medium text-sm text-ink mb-1">Стажировка / Частичная / Проектная</p>
+                <p class="text-xs text-ink-muted leading-relaxed">Удалённо или в офисе</p>
+              </div>
+            </div>
+
+            <!-- Языки -->
+            <div class="bg-white border border-surface-border rounded-ui p-5 flex flex-col justify-between">
+              <span class="font-mono text-xs text-brand-hover mb-2 block">Языки</span>
+              <div class="space-y-1 text-sm">
+                <p class="text-ink"><span class="font-medium">Русский</span> — родной</p>
+                <p class="text-ink"><span class="font-medium">Английский</span> — B1 (средний)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. НАВЫКИ (SKILLS — ЧИСТОЕ ПЕРЕЧИСЛЕНИЕ БЕЗ ПРОГРЕССА)    -->
+    <!-- ========================================================= -->
+    <section id="skills" class="py-16 sm:py-20 bg-white border-b border-surface-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="mb-10">
+          <span class="font-mono text-xs font-medium text-brand-hover uppercase tracking-wider block mb-2">03 / Компетенции</span>
+          <h2 class="font-mono font-semibold text-2xl sm:text-[28px] text-ink leading-tight">
+            Навыки и инструменты
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- Блок 1: Hard Skills (сгруппировано по категориям) -->
+          <div class="lg:col-span-7 bg-surface-muted border border-surface-border rounded-ui p-6 sm:p-7">
+            <div class="flex items-center justify-between pb-3.5 mb-6 border-b border-surface-border">
+              <h3 class="font-mono font-semibold text-lg text-ink">Hard Skills</h3>
+              <span class="font-mono text-xs text-brand-hover">Стек и инструменты</span>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Веб и код -->
+              <div>
+                <h4 class="font-mono text-xs font-medium text-ink-muted uppercase tracking-wider mb-3">
+                  Веб и код
+                </h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">HTML5</span>
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">CSS3</span>
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">JavaScript</span>
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">Python</span>
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">Three.js</span>
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">Git &amp; GitHub Pages</span>
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">PostgreSQL</span>
+                </div>
+              </div>
+
+              <!-- Дизайн и 3D -->
+              <div>
+                <h4 class="font-mono text-xs font-medium text-ink-muted uppercase tracking-wider mb-3">
+                  Дизайн и 3D
+                </h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">Figma</span>
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">UI/UX-проектирование</span>
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">Blender 3D</span>
+                  <span class="px-3 py-1.5 text-sm font-mono bg-white border border-surface-border text-ink rounded-ui">КОМПАС-3D</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Блок 2: Soft Skills -->
+          <div class="lg:col-span-5 bg-surface-muted border border-surface-border rounded-ui p-6 sm:p-7 flex flex-col">
+            <div class="flex items-center justify-between pb-3.5 mb-6 border-b border-surface-border">
+              <h3 class="font-mono font-semibold text-lg text-ink">Soft Skills</h3>
+              <span class="font-mono text-xs text-brand-hover">Подход к работе</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 flex-1">
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Системное мышление</span>
+              </div>
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Внимание к деталям</span>
+              </div>
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Структурирование задач</span>
+              </div>
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Быстрая обучаемость</span>
+              </div>
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Командная работа</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Блок 2: Soft Skills -->
+          <div class="lg:col-span-5 bg-surface-muted border border-surface-border rounded-ui p-6 sm:p-7 flex flex-col">
+            <div class="flex items-center justify-between pb-3.5 mb-6 border-b border-surface-border">
+              <h3 class="font-mono font-semibold text-lg text-ink">Soft Skills</h3>
+              <span class="font-mono text-xs text-brand-hover">Подход к работе</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 flex-1">
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Системное мышление</span>
+              </div>
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Внимание к деталям</span>
+              </div>
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Структурирование задач</span>
+              </div>
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Командная работа</span>
+              </div>
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Самоорганизация</span>
+              </div>
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3 text-sm font-medium text-ink flex items-center gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand shrink-0"></span>
+                <span>Быстрое освоение новых технологий</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. КОНТАКТЫ (2 КОЛОНКИ: СЛЕВА КОНТАКТЫ, СПРАВА ФОРМА)     -->
+    <!-- ========================================================= -->
+    <section id="contacts" class="py-16 sm:py-20 bg-surface-muted">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Левая колонка: Прямые контакты -->
+          <div class="lg:col-span-5">
+            <span class="font-mono text-xs font-medium text-brand-hover uppercase tracking-wider block mb-2">04 / Контакты</span>
+            <h2 class="font-mono font-semibold text-2xl sm:text-[28px] text-ink leading-tight mb-4">
+              Открыта к стажировкам и проектам
+            </h2>
+            <p class="text-base text-ink-muted leading-relaxed mb-7">
+              Буду рада обсудить стажировку, частичную занятость или совместный веб-проект.
+            </p>
+
+            <div class="space-y-3 mb-5">
+              <!-- Email с кнопкой копирования -->
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-8 h-8 rounded-ui bg-brand-soft text-brand-softText flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-medium text-ink">Email</div>
+                    <div id="email-text" class="font-mono text-xs text-ink-muted truncate">lestsy.o@gmail.com</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  id="copy-email-btn"
+                  class="shrink-0 px-2.5 py-1.5 text-xs font-mono font-medium text-brand-softText bg-brand-soft rounded-ui hover:bg-brand hover:text-white transition-colors cursor-pointer"
+                >
+                  Копировать
+                </button>
+              </div>
+
+              <!-- Телефон -->
+              <a
+                href="tel:+79095528809"
+                class="bg-white border border-surface-border rounded-ui px-4 py-3.5 flex items-center gap-3 hover:border-brand transition-colors"
+              >
+                <span class="w-8 h-8 rounded-ui bg-brand-soft text-brand-softText flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-medium text-ink">Телефон</div>
+                  <div class="font-mono text-xs text-ink-muted">+7 909 552-88-09</div>
+                </div>
+              </a>
+
+              <!-- Локация -->
+              <div class="bg-white border border-surface-border rounded-ui px-4 py-3.5 flex items-center gap-3">
+                <span class="w-8 h-8 rounded-ui bg-brand-soft text-brand-softText flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-medium text-ink">Локация</div>
+                  <div class="font-mono text-xs text-ink-muted">Санкт-Петербург, м. Парнас</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ссылки Telegram и GitHub -->
+            <div class="flex flex-wrap gap-2.5">
+              <a
+                href="https://t.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-medium text-ink bg-white border border-surface-borderStrong rounded-ui hover:border-brand hover:text-brand-hover hover:bg-[#F0F9FF] transition-colors"
+              >
+                <span>Telegram</span>
+                <span>→</span>
+              </a>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-medium text-ink bg-white border border-surface-borderStrong rounded-ui hover:border-brand hover:text-brand-hover hover:bg-[#F0F9FF] transition-colors"
+              >
+                <span>GitHub</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Форма обратной связи -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" novalidate class="bg-white border border-surface-border rounded-ui p-6 sm:p-8 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Поле Имя -->
+                <div>
+                  <label for="input-name" class="block text-sm font-medium text-ink mb-1.5">
+                    Имя
+                  </label>
+                  <input
+                    id="input-name"
+                    name="name"
+                    type="text"
+                    placeholder="Как к вам обращаться"
+                    class="ui-input w-full h-[44px] px-3.5 bg-white border border-surface-borderStrong rounded-ui text-sm text-ink placeholder:text-ink-placeholder"
+                  />
+                  <p id="error-name" class="hidden mt-1.5 text-xs text-[#EF4444]">
+                    Пожалуйста, укажите ваше имя
+                  </p>
+                </div>
+
+                <!-- Поле Email -->
+                <div>
+                  <label for="input-email" class="block text-sm font-medium text-ink mb-1.5">
+                    Email
+                  </label>
+                  <input
+                    id="input-email"
+                    name="email"
+                    type="email"
+                    placeholder="name@company.com"
+                    class="ui-input w-full h-[44px] px-3.5 bg-white border border-surface-borderStrong rounded-ui text-sm text-ink placeholder:text-ink-placeholder"
+                  />
+                  <p id="error-email" class="hidden mt-1.5 text-xs text-[#EF4444]">
+                    Введите корректный адрес электронной почты
+                  </p>
+                </div>
+              </div>
+
+              <!-- Поле Сообщение -->
+              <div>
+                <label for="input-message" class="block text-sm font-medium text-ink mb-1.5">
+                  Сообщение
+                </label>
+                <textarea
+                  id="input-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Расскажите о стажировке, проекте или задаче..."
+                  class="ui-input w-full p-3.5 bg-white border border-surface-borderStrong rounded-ui text-sm text-ink placeholder:text-ink-placeholder resize-none"
+                ></textarea>
+                <p id="error-message" class="hidden mt-1.5 text-xs text-[#EF4444]">
+                  Напишите короткое сообщение перед отправкой
+                </p>
+              </div>
+
+              <!-- Кнопка и сообщение об успешной отправке -->
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center px-6 py-3 text-[15px] font-medium text-white bg-brand rounded-ui hover:bg-brand-hover transition-colors cursor-pointer"
+                >
+                  Отправить сообщение
+                </button>
+
+                <div
+                  id="form-success"
+                  class="hidden items-center gap-2 px-3.5 py-2 rounded-ui bg-brand-soft text-brand-softText text-xs font-mono font-medium"
+                >
+                  <span>✓</span>
+                  <span>Сообщение отправлено! Отвечу в ближайшее время.</span>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 7. FOOTER                                                 -->
+  <!-- ========================================================= -->
+  <footer class="bg-white border-t border-surface-border py-7">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-sm text-ink-muted">
+      <span class="font-mono text-xs sm:text-sm">© 2026 Олеся Стасенко</span>
+      <a href="#top" class="font-mono text-xs sm:text-sm text-ink hover:text-brand-hover transition-colors">
+        Наверх ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛЬНОЕ ОКНО КЕЙСА ПРОЕКТА                              -->
+  <!-- ========================================================= -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-[2px] items-center justify-center p-4"
+  >
+    <div class="bg-white border border-surface-border rounded-ui max-w-lg w-full p-6 sm:p-7 relative max-h-[90vh] overflow-y-auto">
+      <!-- Кнопка закрытия -->
+      <button
+        type="button"
+        id="close-modal-btn"
+        aria-label="Закрыть окно"
+        class="absolute top-4 right-4 z-10 w-8 h-8 rounded-ui bg-white border border-surface-border flex items-center justify-center text-ink-muted hover:text-ink hover:border-surface-borderStrong transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <span class="font-mono text-xs text-brand-hover block mb-1.5">Детали проекта</span>
+      <h3 id="modal-title" class="font-mono font-semibold text-xl text-ink mb-4 pr-8"></h3>
+
+      <!-- Превью кейса в модальном окне -->
+      <div class="relative bg-surface-muted border border-surface-border rounded-ui aspect-[16/10] overflow-hidden mb-5 flex items-center justify-center">
+        <img
+          id="modal-image"
+          src=""
+          alt=""
+          class="w-full h-full object-cover"
+        />
+        <span id="modal-image-fallback" class="hidden font-mono text-xs px-2.5 py-1 bg-white border border-surface-border rounded-ui text-ink-muted"></span>
+      </div>
+
+      <div class="space-y-4 text-sm text-ink-muted leading-relaxed mb-6">
+        <div>
+          <span class="font-mono text-xs font-medium text-ink block mb-1">Задача</span>
+          <p id="modal-task"></p>
+        </div>
+        <div>
+          <span class="font-mono text-xs font-medium text-ink block mb-1">Решение</span>
+          <p id="modal-solution"></p>
+        </div>
+        <div>
+          <span class="font-mono text-xs font-medium text-ink block mb-2">Стек</span>
+          <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-surface-border">
+        <a
+          href="#projects"
+          id="modal-demo-btn"
+          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-brand rounded-ui hover:bg-brand-hover transition-colors"
+        >
+          Открыть демо
+        </a>
+        <a
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-ink bg-white border border-surface-borderStrong rounded-ui hover:border-brand hover:text-brand-hover hover:bg-[#F0F9FF] transition-colors"
+        >
+          Код на GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- СКРИПТЫ: МОДАЛКИ, КОПИРОВАНИЕ, ВАЛИДАЦИЯ ФОРМЫ            -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. Модальное окно кейсов проектов
+    const projectDetails = {
+      tracker: {
+        title: 'Трекер лабораторных и дедлайнов',
+        image: 'case1.png',
+        task: 'Собрать лёгкий личный инструмент для студентов, который разделяет этапы «выполнено» и «сдано», наглядно показывает прогресс по дисциплинам и помогает не пропускать дедлайны.',
+        solution: 'Спроектировала чистый интерфейс с чек-листом, фильтрацией по предметам, прогресс-барами и календарным представлением. Все данные сохраняются локально в LocalStorage без необходимости в бэкенде.',
+        tags: ['HTML5', 'CSS3', 'JavaScript', 'LocalStorage'],
+      },
+      knitting: {
+        title: 'Веб-сервис для сообщества вязальщиц',
+        image: 'case2.png',
+        task: 'Создать структурированный прототип платформы, где рукодельницы могут хранить схемы вязания, фильтровать узоры по категориям и публиковать готовые проекты.',
+        solution: 'Продумала информационную архитектуру и UML-модель сценариев, собрала адаптивную сетку карточек и наглядное отображение схем узоров с удобной навигацией.',
+        tags: ['HTML5', 'CSS3', 'UI/UX', 'UML'],
+      },
+      tour3d: {
+        title: 'Интерактивный 3D-веб-тур',
+        image: 'case3.png',
+        task: 'Реализовать браузерный просмотрщик 3D-пространства, который одинаково плавно работает на десктопе (клавиатура/мышь) и на смартфонах (сенсорное управление).',
+        solution: 'Подготовила 3D-сцену, настроила камеру и освещение на Three.js, интегрировала виртуальный джойстик NippleJS для мобильных устройств и развернула рабочую сборку на GitHub Pages.',
+        tags: ['Three.js', 'JavaScript', 'NippleJS', 'GitHub Pages'],
+      },
+    };
+
+    const modal = document.getElementById('project-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalImage = document.getElementById('modal-image');
+    const modalImageFallback = document.getElementById('modal-image-fallback');
+    const modalTask = document.getElementById('modal-task');
+    const modalSolution = document.getElementById('modal-solution');
+    const modalTags = document.getElementById('modal-tags');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalDemoBtn = document.getElementById('modal-demo-btn');
+
+    function openModal(projectKey) {
+      const data = projectDetails[projectKey];
+      if (!data) return;
+
+      modalTitle.textContent = data.title;
+      modalImage.style.display = 'block';
+      modalImageFallback.classList.add('hidden');
+      modalImageFallback.textContent = data.image;
+      modalImage.alt = data.title;
+      modalImage.onerror = () => {
+        modalImage.style.display = 'none';
+        modalImageFallback.classList.remove('hidden');
+      };
+      modalImage.src = data.image;
+
+      modalTask.textContent = data.task;
+      modalSolution.textContent = data.solution;
+      modalTags.innerHTML = data.tags
+        .map(
+          (tag) =>
+            `<span class="px-2.5 py-1 text-xs font-mono bg-[#E0F2FE] text-[#0284C7] rounded-[6px]">${tag}</span>`
+        )
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('click', () => openModal(card.dataset.project));
+    });
+    document.querySelectorAll('.open-modal-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openModal(btn.dataset.project);
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modalDemoBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showToast('Демо проекта откроется по ссылке GitHub Pages');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // 3. Всплывающее уведомление (Toast)
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2500);
+    }
+
+    // 4. Копирование Email через document.execCommand
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const email = document.getElementById('email-text').textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Скопировано: ' + email);
+      } catch (err) {
+        showToast('Не удалось скопировать email');
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // 5. Валидация формы обратной связи
+    const contactForm = document.getElementById('contact-form');
+    const nameInput = document.getElementById('input-name');
+    const emailInput = document.getElementById('input-email');
+    const messageInput = document.getElementById('input-message');
+    const errorName = document.getElementById('error-name');
+    const errorEmail = document.getElementById('error-email');
+    const errorMessage = document.getElementById('error-message');
+    const formSuccess = document.getElementById('form-success');
+
+    function setFieldError(input, errorEl, hasError) {
+      if (hasError) {
+        input.classList.add('is-error');
+        errorEl.classList.remove('hidden');
+      } else {
+        input.classList.remove('is-error');
+        errorEl.classList.add('hidden');
+      }
+    }
+
+    [nameInput, emailInput, messageInput].forEach((input) => {
+      input.addEventListener('input', () => {
+        input.classList.remove('is-error');
+        if (input === nameInput) errorName.classList.add('hidden');
+        if (input === emailInput) errorEmail.classList.add('hidden');
+        if (input === messageInput) errorMessage.classList.add('hidden');
+      });
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.add('hidden');
+      formSuccess.classList.remove('inline-flex');
+
+      const isNameValid = nameInput.value.trim().length > 0;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const isEmailValid = emailRegex.test(emailInput.value.trim());
+      const isMessageValid = messageInput.value.trim().length > 0;
+
+      setFieldError(nameInput, errorName, !isNameValid);
+      setFieldError(emailInput, errorEmail, !isEmailValid);
+      setFieldError(messageInput, errorMessage, !isMessageValid);
+
+      if (isNameValid && isEmailValid && isMessageValid) {
+        contactForm.reset();
+        formSuccess.classList.remove('hidden');
+        formSuccess.classList.add('inline-flex');
+      }
+    });
+  </script>
+</body>
+</html>

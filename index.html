@@ -83,6 +83,7 @@
     .arrow-shift {
       transition: transform 0.15s ease;
     }
+
     .hero-photo {
       width: 100%;
       max-width: 340px;
@@ -91,7 +92,6 @@
       border: 1px solid #E2E8F0;
       background-color: #F8FAFC;
       overflow: hidden;
-      justify-self: end;
     }
     .hero-photo img {
       width: 100%;
@@ -125,7 +125,7 @@
 
       <!-- Компактная кнопка-ссылка справа -->
       <a
-        href="https://github.com"
+        href="https://github.com/Lestsy"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center justify-center px-4 py-2 text-sm font-mono font-medium text-ink bg-white border border-surface-borderStrong rounded-ui hover:border-brand hover:text-brand-hover hover:bg-[#F0F9FF] transition-colors"
@@ -186,15 +186,17 @@
             </div>
           </div>
 
-          <!-- Правая колонка: Чистая интерактивная рамка для фото (без подписей и шапок) -->
-          <div class="hero-photo">
-            <img src="./photo.jpg" alt="Олеся Стасенко" />
+          <!-- Правая колонка: Фотография -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="hero-photo">
+              <img src="./photo.jpg" alt="Олеся Стасенко" />
+            </div>
           </div>
-    
+
         </div>
       </div>
     </section>
-    
+
     <!-- ========================================================= -->
     <!-- 3. ИЗБРАННЫЕ ПРОЕКТЫ (PORTFOLIO)                          -->
     <!-- ========================================================= -->
@@ -220,7 +222,7 @@
             data-project="tracker"
             class="project-card bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex flex-col hover:border-brand/60 transition-colors cursor-pointer"
           >
-            <!-- Превью проекта 16:10 (case1.png) -->
+            <!-- Превью проекта 21:10 (case1.png) -->
             <div class="relative bg-white border-b border-surface-border aspect-[21/10] overflow-hidden flex items-center justify-center">
               <img
                 src="case1.png"
@@ -267,7 +269,7 @@
             data-project="knitting"
             class="project-card bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex flex-col hover:border-brand/60 transition-colors cursor-pointer"
           >
-            <!-- Превью проекта 16:10 (case2.png) -->
+            <!-- Превью проекта 21:10 (case2.png) -->
             <div class="relative bg-white border-b border-surface-border aspect-[21/10] overflow-hidden flex items-center justify-center">
               <img
                 src="case2.png"
@@ -314,7 +316,7 @@
             data-project="tour3d"
             class="project-card bg-surface-muted border border-surface-border rounded-ui overflow-hidden flex flex-col hover:border-brand/60 transition-colors cursor-pointer"
           >
-            <!-- Превью проекта 16:10 (case3.png) -->
+            <!-- Превью проекта 21:10 (case3.png) -->
             <div class="relative bg-white border-b border-surface-border aspect-[21/10] overflow-hidden flex items-center justify-center">
               <img
                 src="case3.png"
@@ -337,10 +339,9 @@
               </p>
 
               <div class="flex flex-wrap gap-1.5 mb-5 mt-auto">
-                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">Three.js</span>
-                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">JavaScript</span>
-                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">NippleJS</span>
-                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">GitHub Pages</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">Figma</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">UI/UX</span>
+                <span class="px-2 py-0.5 text-xs font-mono bg-brand-soft text-brand-softText rounded-ui">B2B</span>
               </div>
 
               <div class="pt-3 border-t border-surface-border">
@@ -758,7 +759,7 @@
           Открыть демо
         </a>
         <a
-          href="https://github.com"
+          href="https://github.com/Lestsy"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-ink bg-white border border-surface-borderStrong rounded-ui hover:border-brand hover:text-brand-hover hover:bg-[#F0F9FF] transition-colors"
@@ -767,6 +768,17 @@
         </a>
       </div>
     </div>
+  </div>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-5 right-5 z-50 items-center gap-2 px-4 py-2.5 bg-ink text-white text-xs font-mono rounded-ui shadow-lg"
+  >
+    <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+    <span id="toast-message"></span>
   </div>
 
   <!-- ========================================================= -->
@@ -793,8 +805,8 @@
         title: 'Редизайн сайта ИКАПЛАСТ',
         image: 'case3.png',
         task: 'Обновить корпоративный B2B-сайт ООО "ИКАПЛАСТ", чтобы упростить навигацию по обширному каталогу продукции и сократить путь клиента до отправки заявки.',
-        solution: 'Провела аудит ТЗ и спроектировала адаптивную систему ключевых журанов: переработала десктопную шапку, мобильное бургер-меню, первый экран, форму быстрой заявки, страницу контактов и сетку каталога.',
-        tags: ['Figma'],
+        solution: 'Провела аудит ТЗ и спроектировала адаптивную систему ключевых экранов: переработала десктопную шапку, мобильное бургер-меню, первый экран, форму быстрой заявки, страницу контактов и сетку каталога.',
+        tags: ['Figma', 'UI/UX', 'B2B'],
       },
     };
 
@@ -865,7 +877,7 @@
       if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
     });
 
-    // 3. Всплывающее уведомление (Toast)
+    // 2. Всплывающее уведомление (Toast)
     const toast = document.getElementById('toast');
     const toastMessage = document.getElementById('toast-message');
     let toastTimer = null;
@@ -881,7 +893,7 @@
       }, 2500);
     }
 
-    // 4. Копирование Email через document.execCommand
+    // 3. Копирование Email через document.execCommand
     document.getElementById('copy-email-btn').addEventListener('click', () => {
       const email = document.getElementById('email-text').textContent.trim();
       const tempInput = document.createElement('textarea');
@@ -899,7 +911,7 @@
       document.body.removeChild(tempInput);
     });
 
-    // 5. Валидация формы обратной связи
+    // 4. Валидация формы обратной связи
     const contactForm = document.getElementById('contact-form');
     const nameInput = document.getElementById('input-name');
     const emailInput = document.getElementById('input-email');
